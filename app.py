@@ -28,6 +28,9 @@ kinde_oauth = OAuth(
     framework="flask",
     app=app
 )
+# SDK 2.4.0 logs the user's profile at INFO, and OAuth() sets that level when it's
+# created. Keep only the SDK's warnings and errors, so names and emails stay out of the logs
+logging.getLogger("kinde_sdk").setLevel(logging.WARNING)
 
 def get_authorized_data():
     logger.info("get_authorized_data: Starting authentication check")
